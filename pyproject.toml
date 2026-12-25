@@ -1,0 +1,13 @@
+[project]
+name = "factor-lifecycle-lab"
+version = "1.0.0"
+description = "Unified Global Factor Portfolio, Convex Optimizer, Tax-Lot & Lifecycle DCA Research Engine"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
