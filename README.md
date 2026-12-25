@@ -49,3 +49,5 @@
   python -u run_v2_institutional.py
   ```
 *Raw data: 8 public Ken French/FRED files (`SHA-256` manifest inside `output/results_summary.json`) + 19 Yahoo Finance monthly total-return/dividend JSONs under `data/etfs/` (`.gitignore` note: Yahoo JSONs can be regenerated or kept locally; zero licensed WRDS/AQR data).*
+
+**License:** MIT — see [LICENSE](LICENSE).
