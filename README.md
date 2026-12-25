@@ -1,80 +1,51 @@
-# Factor-Lifecycle Lab
+# Factor-Lifecycle Lab v2
 
-**Unified Global Factor Portfolio, Convex Optimizer, IRS Tax-Lot & 35-Year Real-Dollar Lifecycle Engine**
+**Unified Global Factor Portfolio, Live Avantis ETF HAC Validator, Convex Optimizer, IRS Tax-Lot/TLH & 35-Year Lifecycle Engine**
 
-* **Author:** Samay Suratwala (assisted by Antigravity)
-* **Consolidates & Supersedes:** `Avantis-Fact-Sheets-2026` (all 4 sub-systems) and `Lexus-Tahara` optimizers (`v1`–`v4`).
+* **Author:** Samay Suratwala *(100% solo personal research, assisted by Antigravity)*
+* **Supersedes:** `Avantis-Fact-Sheets-2026` (all 4 sub-systems) and `Lexus-Tahara` optimizers (`v1–v4`).
 
 ---
 
 ## Executive Verdict (Brutal Statistical Honesty)
 
-Across **`29.3` years of strict out-of-sample, matched-unit, after-tax, real-dollar walk-forward testing (`1997-07` to `2026-10`, `352` months)** using TRUE Ken French regional 5F+MOM portfolios (`Developed_ex_US`, zero US contamination):
-
-1. **`5 / 7` convex optimizers beat Equal Weight (`1/N`) on point estimate, but `0 / 7` beat `1/N` at `p < 0.05`** (paired circular block-bootstrap, `block = 12` mos, `B = 400`).
-2. **A single buy-and-hold low-cost global value ETF (`AVGV`, `0.26%` ER, `0%` cap-gain tax drag) essentially ties the best active optimizers** (`8.55%` real CAGR, `0.644` Sharpe, `$1,109,893` terminal real wealth, `7.20%` total tax drag) while `CVaR-95` pays `$110,627` in extra capital-gains tax (`15.79%` total drag) for nearly identical wealth (`$1,098,538`).
-3. **Every single strategy's point Sharpe lies cleanly inside its own 80% and 95% block-bootstrap CI** (curing the legacy `Lexus-Tahara v4` bug where `16/16` fell outside their own 80% CI).
-4. **IRS-accurate `HIFO` vs `FIFO` tax-lot selection saves `$46,512`** on `1/N` (`$104,469` vs `$150,981` total combined cap-gain + qualified dividend tax over `29.3` yrs on `$100k` initial capital).
-
-*(Note on `DSR`: Bailey & López de Prado Deflated Sharpe Ratio is `0.975–0.999` because it tests `H0: SR <= SR*_null` against zero-mean random trials over 29.3 years of positive equity risk premium, NOT superiority over `1/N`. Superiority over `1/N` is tested rigorously by paired circular block-bootstrap `p_vs_ew`.)*
+1. **`5 / 7` convex optimizers beat Equal Weight (`1/N`) on point estimate over `29.3` yrs OOS (`1997-07`–`2026-10`), but `0 / 7` beat `1/N` at `p < 0.05`** (paired circular block-bootstrap). All point estimates sit cleanly inside their own 95% CI.
+2. **Factor Premia Require a 20Y+ Horizon (Rolling Cohort Truth):** Against `VOO`, `AVGV` wins only **`43.1%`** of rolling 10-year windows (`1/N 42.2%`, `MVO-BL 42.2%`, `GMV 39.7%`), jumping to **`70.5%`** over rolling 20-year windows (`1/N 69.6%`, `MVO-BL 69.6%`, `GMV 67.0%`).
+3. **Tax Location & Lot Selection Dominate Active Tweaking:** On `$100k` initial (`1/N`), **Roth `0%` = `$1,075,594`**, **Taxable `HIFO` = `$887,871`**, **Taxable `FIFO` = `$806,423`** (`HIFO` saves **`$46,512`** in taxes vs `FIFO`). Buy-and-hold `AVGV` (`0.26%` ER, `$0` cap-gain tax) hits **`$1,109,893`** (`8.55%` CAGR, `0.644` Sharpe, `$78,338` div tax), rivaling `GMV` (`8.50%`, `0.675`, `$127,226` total tax) and `CVaR-95` (`8.51%`, `0.670`, `$187,208` total tax).
+4. **Live Avantis/Vanguard Empirical HAC Audit (`14` ETFs via Yahoo Total-Return + Dividends):** Validates synthetic Ken French regional proxies (`Corr = 0.9968` `VOO`, `0.8888` `AVUV`, `0.8881` `AVEM`, `0.8650` `AVDV`, `0.7977` `AVIV`, `0.7901` `AVES`), and proves real dividend yields span **`1.56%` (`AVUV`) to `3.55%` (`AVES`)** — exposing why naive flat `1.8%` assumptions under-tax international value! Real `AVES` also loads far heavier on `SMB` (`0.624`) and negatively on `RMW` (`-0.240`).
+5. **Automated Live Cross-Ticker TLH (`VOO ↔ VTI`, `2010–2026`, `194` mos):** Executed **`29`** automated `>= 5%` harvest swaps, harvesting **`$8,447`** in losses (`$4,113` ending carryforward, est. **`$979`** tax shield at 23.8% LTCG, `+0.8 bps/yr` in a mostly secular bull market — honestly modest vs marketing claims).
 
 ---
 
-## Verified Walk-Forward Results (`1997-07-31` to `2026-10-31`, `$100k` Initial)
+## Live ETF Empirical Newey-West HAC 5F+MOM Regressions
 
-All strategies and standalone benchmarks (`VOO`, `VT`, `AVGV`, `1/N`) run on the **identical calendar**, **exact Fisher CPI deflation**, **2026 issuer expense ratios**, **realistic one-way ETF transaction costs (`2–15 bps`)**, **qualified dividend tax (`23.8%`)**, and **IRS calendar-day `>365d` HIFO + `±30d` cross-ticker wash-sale accounting** (`{VOO, SPY, IVV, SPLG}`).
-
-| Strategy | Real CAGR | Ann Vol | Real Sharpe | Sortino | Max DD | 1-Way TO | Terminal Real | Cap-Gain Tax | Div Tax | Total Tax | `p` vs `1/N` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **GMV (Ledoit-Wolf)** | **`8.50%`** | **`14.17%`** | **`0.675`** | `0.986` | `-53.22%` | `9.06%` | `$1,095,567` | `$50,720` | `$76,506` | `$127,226` | `0.2075` |
-| CVaR-95 (RU LP) | `8.51%` | `14.31%` | `0.670` | `0.985` | `-54.23%` | `13.84%` | `$1,098,538` | `$110,627` | `$76,581` | `$187,208` | `0.2175` |
-| MVO (Black-Litterman) | `8.45%` | `14.88%` | `0.647` | `0.942` | `-53.65%` | **`2.78%`** | `$1,081,040` | `$31,301` | `$76,573` | `$107,874` | `0.1100` |
-| **Bench: AVGV** | **`8.55%`** | `15.15%` | `0.644` | `0.942` | **`-52.41%`** | `0.00%` | **`$1,109,893`** | **`$0`** | `$78,338` | **`$78,338`** | `0.2775` |
-| Max-Sharpe (BS-LW) | `7.90%` | `15.04%` | `0.607` | `0.878` | `-55.17%` | `9.94%` | `$930,865` | `$81,705` | `$71,028` | `$152,733` | `0.7000` |
-| ERC Risk Parity | `7.83%` | `15.15%` | `0.600` | `0.872` | `-53.82%` | `6.29%` | `$912,462` | `$40,105` | `$68,204` | `$108,309` | `0.3275` |
-| Equal Weight (`1/N`) | `7.73%` | `15.52%` | `0.583` | `0.847` | `-54.49%` | `6.47%` | `$887,871` | `$37,520` | `$66,949` | `$104,469` | `1.0000` |
-| MVO (Bayes-Stein) | `7.81%` | `15.93%` | `0.577` | `0.834` | `-57.11%` | `8.55%` | `$908,855` | `$52,797` | `$68,478` | `$121,274` | `0.9475` |
-| Half-Kelly (CRRA `λ=2`) | `7.80%` | `16.77%` | `0.556` | `0.815` | `-56.44%` | `18.79%` | `$906,307` | `$78,984` | `$70,863` | `$149,847` | `0.7950` |
-| Bench: `VOO` | `6.60%` | `15.56%` | `0.515` | `0.754` | `-53.38%` | `0.00%` | `$651,121` | `$0` | `$45,557` | `$45,557` | `0.5750` |
-| Bench: `VT` | `5.45%` | `15.55%` | `0.445` | `0.634` | `-54.12%` | `0.00%` | `$473,860` | `$0` | `$38,195` | `$38,195` | `0.1200` |
+| Ticker | Region | Months | Ann α (%) | `β_Mkt` | `β_SMB` | `β_HML` | `β_RMW` | Adj `R²` | Live Div Yield | Corr vs Synth |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `VOO` | US | `192` | `-0.08` | `0.987` | `-0.116` | `0.020` | `0.057` | `0.9961` | `1.77%` | `0.9968` |
+| `VTI` | US | `303` | `-0.24` | `0.999` | `0.005` | `0.017` | `0.028` | `0.9978` | `1.72%` | — |
+| `AVLV` | US | `61` | `+2.12` | `0.918` | `0.082` | `0.123` | `0.003` | `0.6712` | `1.60%` | `0.8142` |
+| `AVUV` | US | `85` | `+0.94` | `1.133` | `0.689` | `0.557` | `0.132` | `0.7940` | `1.56%` | `0.8888` |
+| `IJS` | US | `314` | `-1.23` | `0.986` | `0.894` | `0.333` | `0.136` | `0.9717` | `1.39%` | — |
+| `AVIV` | DM ex-US | `61` | `+0.93` | `0.805` | `-0.529` | `0.594` | `0.026` | `0.6489` | `2.92%` | `0.7977` |
+| `AVDV` | DM ex-US | `85` | `+0.95` | `1.074` | `0.407` | `0.751` | `0.395` | `0.7859` | `3.02%` | `0.8650` |
+| `EFA` | DM ex-US | `301` | `-1.21` | `1.022` | `-0.275` | `-0.028` | `0.090` | `0.9795` | `2.76%` | — |
+| `AVEM` | EM | `85` | `+3.43` | `0.992` | `0.392` | `0.091` | `-0.162` | `0.7920` | `2.65%` | `0.8881` |
+| `AVES` | EM | `61` | `+3.45` | `0.900` | `0.624` | `0.178` | `-0.240` | `0.7079` | `3.55%` | `0.7901` |
+| `EEM` | EM | `281` | `-0.79` | `0.997` | `-0.352` | `-0.085` | `0.056` | `0.9487` | `1.97%` | — |
 
 ---
 
-## 35-Year Real-Dollar Lifecycle DCA Sensitivity (`15,000` CRN Block-Bootstrap Paths)
+## Artifacts & Reproducibility
 
-`$25k` initial + `$2k/mo` real contributions (`$865,000` total real principal contributed). Shows median (`P50`) and `P10–P90` real terminal wealth across factor-tilt haircuts (`0.50×`, `0.75×`, `1.00×` of non-market factor loadings):
-
-| Portfolio | `0.50×` Tilt Median (`P10–P90`) | `0.75×` Tilt Median (`P10–P90`) | `1.00×` Tilt Median (`P10–P90`) |
-|---|---|---|---|
-| `60% AVUV / 40% AVDV` | `$5.85M` (`$2.34M–$14.46M`) | `$7.38M` (`$2.83M–$19.40M`) | `$9.24M` (`$3.28M–$26.23M`) |
-| `100% AVGV` | `$5.58M` (`$2.31M–$13.06M`) | `$6.87M` (`$2.83M–$16.13M`) | `$8.44M` (`$3.40M–$20.44M`) |
-| `Global Factor EW (7)` | `$4.89M` (`$1.89M–$12.48M`) | `$5.90M` (`$2.25M–$15.07M`) | `$7.11M` (`$2.70M–$18.28M`) |
-| `100% VOO` | `$5.32M` (`$2.12M–$13.13M`) | `$5.35M` (`$2.14M–$13.18M`) | `$5.39M` (`$2.16M–$13.24M`) |
-| `100% VT` | `$4.00M` (`$1.61M–$9.75M`) | `$4.00M` (`$1.61M–$9.75M`) | `$4.00M` (`$1.61M–$9.75M`) |
-
-*(Notice the wide `P10–P90` spread and steep `0.50×` sensitivity: equity factor premia are uncertain and require multi-decade patience and strict tax discipline.)*
-
----
-
-## Key Architectural Guarantees
-
-- **Zero wrong-region data:** Hard CI guard asserts `Corr(US Mkt-RF, DM_ex_US Mkt-RF) < 0.85` (actual: **`0.7968`**).
-- **Exact Fisher CPI deflation:** `(1 + r_nom) / (1 + infl) - 1` (zero double-subtraction bug).
-- **True Black–Litterman & Jorion Bayes–Stein:** Equilibrium `Π = δ Σ w_mkt` + He-Litterman `Ω`; multivariate empirical-Bayes shrinkage toward GMV mean.
-- **True Convex Optimizers (`cvxpy` + `CLARABEL`):** Zero Euclidean simplex projection hacks; unit test verifies `Full Kelly (γ=1) ≠ Half Kelly (γ=2)` and `Max-Sharpe ≠ GMV`.
-- **IRS-Accurate Tax Engine:** Calendar-day `>365d` ST/LT boundary, `HIFO`/`FIFO`, cross-ticker `±30d` wash-sale basis adjustment + holding-period tacking.
-- **Security & Serialization:** `html.escape()` on every dynamic HTML cell (zero XSS), `json.dumps(..., allow_nan=False)` (strict JSON), zero `pickle`, zero bare `except:`.
-- **Limitations:** Sleeves are synthetic Ken French regional 5F+MOM factor-mimicking ETF proxies (zero pre-IPO/survivorship bias, exact 2026 ERs, stressed across `0.50×–1.00×` tilt haircuts), not realized ETF NAVs; Dec 31 tax settlement simplifies the Jan 1–30 forward wash-sale overlap (quarterly rebalances land on month-ends excluding Jan).
-
----
-
-## Reproducibility
-
-```bash
-pip install -r requirements.txt pytest ruff
-ruff check .
-pytest -v
-python -u run_pipeline.py
-```
-
-Raw data provenance (SHA-256 checksums recorded in `output/results_summary.json`): Ken French Data Library (`F-F_Research_Data_5_Factors_2x3`, `F-F_Momentum_Factor`, `Developed_ex_US_5_Factors`, `Developed_ex_US_Mom_Factor`, `Emerging_5_Factors`, `Emerging_Mom_Factor`) and FRED (`CPIAUCSL`, `TB3MS`).
+* **Multi-Page Vector PDF Report:** `output/Factor_Lifecycle_Lab_Report.pdf`
+* **XSS-Safe HTML Report:** `output/report.html`
+* **Key CSVs:** `oos_scorecard.csv`, `live_etf_hac_regressions.csv`, `crisis_regime_autopsy.csv`, `lifecycle_dca_mc.csv`
+* **Key Figures:** `fig_after_tax_real_growth.png`, `fig_sharpe_ci_comparison.png`, `fig_lifecycle_dca_sensitivity.png`, `fig_live_etf_validation.png`
+* **Run:**
+  ```bash
+  pip install -r requirements.txt pytest ruff statsmodels
+  ruff check .
+  pytest -v
+  python -u run_v2_institutional.py
+  ```
+*Raw data: 8 public Ken French/FRED files (`SHA-256` manifest inside `output/results_summary.json`) + 19 Yahoo Finance monthly total-return/dividend JSONs under `data/etfs/` (`.gitignore` note: Yahoo JSONs can be regenerated or kept locally; zero licensed WRDS/AQR data).*

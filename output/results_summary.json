@@ -1,8 +1,7 @@
 {
   "project": "Factor-Lifecycle Lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Samay Suratwala",
-  "python": "3.12.10",
   "data_span": "1992-07-31 to 2026-10-31 (412 months)",
   "us_dm_mkt_corr": 0.7968,
   "expense_ratios": {
@@ -141,10 +140,53 @@
       }
     }
   },
-  "hifo_vs_fifo_ew_tax_usd": {
-    "HIFO": 104468.56,
-    "FIFO": 150980.91,
-    "savings": 46512.35
+  "tax_location_ew": {
+    "roth_terminal_real": 1075594.24,
+    "taxable_hifo_terminal_real": 887870.7,
+    "taxable_fifo_terminal_real": 806422.84,
+    "hifo_vs_fifo_tax_savings_usd": 46512.35
+  },
+  "live_tlh_study": {
+    "span": "2010-11-30 to 2026-12-31",
+    "n_months": 194,
+    "n_harvest_events": 29,
+    "cumulative_losses_harvested_usd": 8447.0,
+    "ending_loss_carryforward_usd": 4113.0,
+    "bh_tax_paid_usd": 0.0,
+    "tlh_tax_paid_usd": 0.0,
+    "est_total_tax_alpha_usd_at_ltcg": 979.0,
+    "est_annualized_tlh_bps": 0.8
+  },
+  "cohorts_and_crises": {
+    "rolling_10y_beat_voo_pct": {
+      "GMV (Ledoit-Wolf)": 39.7,
+      "MVO (Black-Litterman)": 42.2,
+      "Bench: AVGV": 43.1,
+      "Equal Weight (1/N)": 42.2
+    },
+    "rolling_20y_beat_voo_pct": {
+      "GMV (Ledoit-Wolf)": 67.0,
+      "MVO (Black-Litterman)": 69.6,
+      "Bench: AVGV": 70.5,
+      "Equal Weight (1/N)": 69.6
+    },
+    "glidepath_vs_tbill": {
+      "100/0_AVGV_TBill": {
+        "real_cagr_pct": 8.43,
+        "real_sharpe": 0.637,
+        "max_dd_pct": -52.41
+      },
+      "80/19_AVGV_TBill": {
+        "real_cagr_pct": 6.81,
+        "real_sharpe": 0.637,
+        "max_dd_pct": -44.26
+      },
+      "60/40_AVGV_TBill": {
+        "real_cagr_pct": 5.11,
+        "real_sharpe": 0.637,
+        "max_dd_pct": -35.0
+      }
+    }
   },
   "honest_verdict": {
     "optimizers_beating_ew_point_estimate": "5/7",
